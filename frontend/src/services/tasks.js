@@ -1,0 +1,51 @@
+import api from './api';
+
+export const taskService = {
+  // Get all tasks
+  getAllTasks: async (params = {}) => {
+    const response = await api.get('/tasks/', { params });
+    return response.data;
+  },
+
+  // Get single task
+  getTask: async (id) => {
+    const response = await api.get(`/tasks/${id}/`);
+    return response.data;
+  },
+
+  // Create task
+  createTask: async (taskData) => {
+    const response = await api.post('/tasks/', taskData);
+    return response.data;
+  },
+
+  // Update task
+  updateTask: async (id, taskData) => {
+    const response = await api.patch(`/tasks/${id}/`, taskData);
+    return response.data;
+  },
+
+  // Delete task
+  deleteTask: async (id) => {
+    const response = await api.delete(`/tasks/${id}/`);
+    return response.data;
+  },
+
+  // Mark task as completed
+  markAsCompleted: async (id) => {
+    const response = await api.post(`/tasks/${id}/mark_completed/`);
+    return response.data;
+  },
+
+  // Get task statistics
+  getStats: async () => {
+    const response = await api.get('/tasks/stats/');
+    return response.data;
+  },
+
+  // Get overdue tasks
+  getOverdueTasks: async () => {
+    const response = await api.get('/tasks/overdue/');
+    return response.data;
+  },
+};
